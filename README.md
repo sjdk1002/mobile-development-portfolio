@@ -18,15 +18,15 @@
 
 ## 대표 작업
 
-| 분야 | 사례 | 바꾼 점 |
-| --- | --- | --- |
-| iOS | [채팅 중복과 푸시 진입](cases/chat-and-notification.md) | 첫 조회와 실시간 수신이 겹칠 때 같은 메시지를 한 번만 표시했습니다. |
-| iOS | [지도와 채팅 SDK 정리](cases/ios-lifecycle.md) | 카풀 화면을 닫기 직전에 마커와 채팅 이벤트 연결을 해제했습니다. |
-| 웹과 앱 | [예약 검색창 가림 해결](cases/android-keyboard.md) | Android 10 에뮬레이터에서 키보드가 열린 화면 높이를 **346px에서 584px**로 늘렸습니다. |
-| 웹과 앱 | [기기 파일 공유](cases/capacitor-file-sharing.md) | 웹에서 만든 파일을 iOS 공유 시트와 Android 공유 메뉴로 보냈습니다. |
-| React | [요청 공유와 취소](cases/react-request-state.md) | 한 화면을 닫아도 다른 화면에서 기다리는 요청은 유지했습니다. |
-| 웹과 서버 | [충전소 가격과 통계](cases/station-operations.md) | 다른 담당자가 수정한 가격을 보호하고 대기 차량 0대와 수집 실패를 구분했습니다. |
-| 앱과 서버 | [차량별 충전 알림](cases/charging-reminders.md) | 주행가능거리에 맞춰 예약 가능한 충전소를 안내했습니다. |
+| 개발 사례 | 바꾼 점 |
+| --- | --- |
+| [iOS 채팅과 푸시](cases/chat-and-notification.md) | 첫 조회와 실시간 수신이 겹칠 때 같은 메시지를 한 번만 표시했습니다. |
+| [iOS 화면 종료](cases/ios-lifecycle.md) | 카풀 화면을 닫기 직전에 지도 마커와 채팅 이벤트 연결을 해제했습니다. |
+| [Android 키보드](cases/android-keyboard.md) | 키보드를 열어도 두 검색창이 보입니다. Android 10 에뮬레이터 기준 **346px → 584px** |
+| [앱 파일 공유](cases/capacitor-file-sharing.md) | 웹에서 만든 파일을 iOS 공유 시트와 Android 공유 메뉴로 보냈습니다. |
+| [React 요청 관리](cases/react-request-state.md) | 한 화면을 닫아도 다른 화면에서 기다리는 요청은 유지했습니다. |
+| [관리자 웹과 API](cases/station-operations.md) | 가격 변경 충돌을 막고 대기 차량 0대와 데이터 수집 실패를 구분했습니다. |
+| [차량별 충전 알림](cases/charging-reminders.md) | 주행가능거리에 맞춰 예약 가능한 충전소를 안내했습니다. |
 
 ## 공개용 코드
 
