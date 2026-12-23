@@ -1,24 +1,25 @@
-# 공개용 코드 예제
+# Swift와 React 코드 예제
 
-카찹·H2CARE에서 직접 다뤘던 문제를 설명하기 위해 **2026년 10월에 새로 구현한 독립 예제**입니다.
-과거 제품에서 사용한 원본 코드나 당시의 테스트 결과를 옮긴 자료는 아닙니다.
-샘플 데이터와 간단한 인터페이스로 같은 문제를 재현하고, 처리 방식을 확인할 수 있게 만들었습니다.
+카찹과 하이케어에서 다룬 문제를 **2026년 10월에 샘플 데이터로 다시 구현**했습니다. 회사 소스와 고객 데이터는 포함하지 않았습니다. 예제 구현과 테스트 작성에 Codex를 사용했습니다.
 
-| 실제 작업 사례 | 공개 예제에서 볼 코드 |
-| --- | --- |
-| 화면을 닫는 경로에서 마커·delegate 정리 | [CleanupScope](swift/Sources/CaseStudyCore/CleanupScope.swift), [UIKit 연결](swift/Sources/UIKitExamples/MapChatViewController.swift) |
-| 초기 채팅 조회와 실시간 수신의 중복 처리 | [ChatTimeline](swift/Sources/CaseStudyCore/ChatTimeline.swift) |
-| 앱 시작 중 알림의 채널 ID를 보관한 뒤 화면 이동 | [PendingChatRouter](swift/Sources/CaseStudyCore/PendingChatRouter.swift) |
-| 파일 데이터와 iOS 공유 시트 연결 | [SharePayload](swift/Sources/CaseStudyCore/SharePayload.swift), [SystemFileShare](swift/Sources/UIKitExamples/SystemFileShare.swift) |
-| 캐시·진행 중 요청 공유와 강제 갱신 | [RequestPool](react/src/RequestPool.ts), [React 훅](react/src/useSharedResource.ts) |
+**[Swift 실행 방법](swift/README.md)**　 **[React 실행 방법](react/README.md)**　 [GitHub Actions 실행 기록](https://github.com/sjdk1002/mobile-development-portfolio/actions/workflows/verify-examples.yml)
 
-## 먼저 읽을 부분
+## 어떤 코드부터 볼까요?
 
-1. [Swift 예제 안내](swift/README.md) — 화면 종료, 메시지 중복, 알림 진입, 파일 공유
-2. [React 예제 안내](react/README.md) — 구독자별 해제와 취소된 요청의 늦은 응답 처리
-3. 각 폴더의 테스트 — 재현한 상황과 기대 결과
+| 제품에서 다룬 문제 | 공개 예제 | 확인할 동작 |
+| --- | --- | --- |
+| [채팅 중복](../cases/chat-and-notification.md) | [ChatTimeline](swift/Sources/CaseStudyCore/ChatTimeline.swift) | [첫 조회와 실시간 메시지가 겹칠 때](swift/Tests/CaseStudyCoreTests/ChatTimelineTests.swift) |
+| [푸시 진입](../cases/chat-and-notification.md#앱이-시작되는-동안-채팅-알림을-누르는-경우) | [PendingChatRouter](swift/Sources/CaseStudyCore/PendingChatRouter.swift) | [홈 화면이 준비되기 전 알림이 왔을 때](swift/Tests/CaseStudyCoreTests/LifecycleAndRouterTests.swift) |
+| [화면 종료](../cases/ios-lifecycle.md) | [CleanupScope](swift/Sources/CaseStudyCore/CleanupScope.swift), [UIKit 연결](swift/Sources/UIKitExamples/MapChatViewController.swift) | [정리 요청이 여러 번 들어올 때](swift/Tests/CaseStudyCoreTests/LifecycleAndRouterTests.swift) |
+| [iOS 파일 공유](../cases/capacitor-file-sharing.md) | [SharePayload](swift/Sources/CaseStudyCore/SharePayload.swift), [공유 시트](swift/Sources/UIKitExamples/SystemFileShare.swift) | [파일명과 입력값이 잘못됐을 때](swift/Tests/CaseStudyCoreTests/SharePayloadTests.swift) |
+| [공유 요청 취소](../cases/react-request-state.md) | [RequestPool](react/src/RequestPool.ts) | [마지막 화면이 닫힐 때](react/test/RequestPool.test.ts) |
+| [React 화면 전환](../cases/react-request-state.md) | [useSharedResource](react/src/useSharedResource.ts) | [이전 응답이 늦게 도착할 때](react/test/useSharedResource.test.ts) |
 
-초기 조회 중 수신 메시지 버퍼링, 이전 조회 토큰 확인, 늦게 끝난 요청의 캐시 덮어쓰기 방지 등은 이번 예제에서 보완했습니다.
-당시 제품 변경 내용은 [사례 문서](../README.md#대표-작업)에 따로 정리돼 있습니다.
+## 공개 예제에서 추가한 동작
 
-코드 재구현과 테스트 작성에는 Codex를 사용했습니다. 면접에서는 각 처리의 이유와 흐름을 직접 설명할 수 있도록 살펴볼 자료입니다.
+- **Swift**에서 조회 중 받은 메시지를 모아 두고, 이전 조회 결과가 새 목록을 덮지 않도록 토큰을 확인합니다.
+- **React**에서 취소된 요청이 늦게 끝나도 현재 캐시를 보호합니다. 강제 갱신이 일어나면 다른 화면도 새 요청의 결과를 받습니다.
+
+테스트와 빌드 기록은 위 독립 예제에 해당합니다. 제품에서 맡은 범위는 [대표 작업](../README.md#대표-작업)에 나눠 정리했습니다.
+
+[앱 화면](../apps/README.md)　 [전체 포트폴리오](../README.md)

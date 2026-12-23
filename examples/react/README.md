@@ -1,8 +1,8 @@
 # React / TypeScript 요청 관리 예제
 
-[공개용 재구현 안내](../README.md)
+[예제 목록](../README.md)　 [제품에서 다룬 문제](../../cases/react-request-state.md)　 [전체 포트폴리오](../../README.md)
 
-`RequestPool`을 여러 화면이 공유하고, 각 화면은 `useSharedResource`로 결과를 받습니다.
+[RequestPool](src/RequestPool.ts)을 여러 화면이 공유하고, 각 화면은 [useSharedResource](src/useSharedResource.ts)로 결과를 받습니다.
 계정·브랜드·역할별 데이터가 섞이지 않도록 키를 나누고, 같은 키의 진행 중 요청은 공유합니다.
 
 ## 실행
@@ -36,6 +36,6 @@ const state = useSharedResource(stations, { brand, role, user }, loader);
 
 ## 검증 범위
 
-요청 공유, 마지막 구독자 해제, 캐시 만료, 범위 분리, 늦은 응답과 오류, 재시도를 단위 테스트합니다.
-React는 jsdom에서 실제로 마운트해 화면 전환, 구독 해제, 강제 갱신, StrictMode를 확인합니다.
+[요청 관리 테스트](test/RequestPool.test.ts)에서 요청 공유, 마지막 구독자 해제, 캐시 만료, 범위 분리, 늦은 응답과 오류, 재시도를 단위 테스트합니다.
+[React 훅 테스트](test/useSharedResource.test.ts)에서는 컴포넌트를 jsdom에 마운트해 화면 전환, 구독 해제, 강제 갱신, StrictMode를 확인합니다.
 실제 서버·로그인·권한 검증은 연결하지 않은 로컬 예제입니다.
